@@ -1,0 +1,66 @@
+   @import url('https://fonts.googleapis.com/css2?family=Marko+One&family=Oleo+Script:wght@400;700&display=swap');
+          * {
+            font-family: "Marko One", serif;
+        }
+        h1{
+            text-align: center;
+        }
+        .overall{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px;
+            label{
+                margin-left: 33px;
+                color: blue;
+                align-self: flex-start;
+            }
+
+            input{
+                width: 80%;
+                border: 1px solid gray;
+                border-radius: 3px;
+                padding: 10px;
+                
+                margin: 13px;
+            }
+            select{
+                width: 85%;
+                padding: 10px;
+                  border: 1px solid gray;
+                border-radius: 3px;
+                margin: 10px;
+            }
+            button{
+                width: 80%;
+                margin-left: 15%;
+                background-color: blue;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                padding: 10px;
+                margin: 10px;
+            }
+        }
+        .row{
+            background-color: blue;
+           color: white;
+            display: flex;
+            padding-top: 10px;
+            flex-direction: column;
+            border-radius: 8px;
+            h3{
+                margin-left: 40px;
+                margin-top: 20px;
+            }
+        }
+
+        @media(max-width:700px){
+            #container{
+                flex-direction: column;
+                .forms,.newdiv{
+                    width: 80% !important;
+                    margin: 5px;
+                }
+            }
+        }

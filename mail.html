@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railway Reservation - Contact</title>
+  <script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📩 Contact Railway Support</h2>
+
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message" required></textarea>
+    <button type="button" onclick="sendMail()">Send Message</button>
+  </form>
+<script src="https://cdn.emailjs.com/sdk/3.2.0/email.min.js"></script>
+<script>
+(function(){
+  emailjs.init("mVsXbQx123ABC"); // your public key
+})();
+function sendMail(){
+  emailjs.send("service_8f4v5l8","template_b2r9euj",{
+    from_name:"Test User",
+    reply_to:"test@gmail.com",
+    message:"Checking mail"
+  })
+  .then((res)=>alert("Sent ✅"),(err)=>alert(JSON.stringify(err)));
+}
+</script>
+<button onclick="sendMail()">Send Test Mail</button>
+
+
+</body>
+</html>

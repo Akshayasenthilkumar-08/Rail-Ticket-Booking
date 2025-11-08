@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="bookings.css">
+</head>
+
+<body>
+    <div id="container"></div>
+    <div class="form" id="personal">
+        <div class="outer" id="out">
+            <div class="train">🚂</div>
+            <form id="form1" onsubmit="event.preventDefault()" class="submit">
+                <h2>Personal Details</h2>
+                <input type="text" placeholder="enter your name" required>
+                <input type="number" placeholder="enter your mobile number" required>
+                <input type="email" placeholder="enter your email id">
+                <button type="button" onclick="changes()">Next</button>
+
+            </form>
+            <form id="form2" onsubmit="event.preventDefault()" class="submit">
+                <h2>Food Details</h2>
+                <input type="text" placeholder="Enter the food Name">
+                <input type="number" placeholder="Enter the Quantity">
+                <input type="text" placeholder="Enter the Train Name">
+                <input type="number" placeholder="Enter the Train Coach number">
+                <input type="number" placeholder="Enter the Train Seat number">
+                <input type="date">
+                <div class="btns">
+                    <button type="button" id="prev">Previous Page</button>
+                    <button type="button" id="next">Next Page</button>
+                </div>
+
+            </form>
+            <form id="form3" onsubmit="event.preventDefault()" class="submit">
+                 <div class="form">
+                    <h2>Payment Methods</h2>
+            <select id="methods">
+                <option value="Cash on Delivery">💵 Cash on Delivery</option>
+                <option value="UPI">💠 UPI</option>
+                <option value="NetBanking">🏦 Net Banking</option>
+                <option value="Wallet">👜 Wallet</option>
+                </select>
+                <button  type="button"  onclick="startPayment()">Pay Now</button>
+                <p id="status"></p>
+            </div>  
+            </form>
+        </div>
+    </div>
+    <script>
+        var form1 = document.getElementById("form1");
+        var form2 = document.getElementById("form2");
+        var prev = document.getElementById("prev");
+        var next = document.getElementById("next");
+        var out=document.getElementById("out");
+
+
+        prev.addEventListener("click", () => {
+            form1.style.display = "flex"
+            form2.style.display = "none"
+        })
+
+        function changes() {
+            form1.style.display = "none"
+            form2.style.display = "flex"
+
+        }
+         function startPayment(){
+
+const method=document.getElementById("methods").value;
+const status=document.getElementById("status");
+
+
+status.innerHTML="🧾 Initializing " + method + "for food ordering payment...";
+
+    setTimeout(() => {
+        status.innerText = "💳 Connecting to " + method + " server...";
+      }, 1200);
+
+      setTimeout(() => {
+        status.innerText = "🔐 Verifying " + method + " transaction...";
+      }, 2500);
+
+      setTimeout(() => {
+        status.innerText = "✅ Payment Successful via " + method + "!";
+        alert("Your Railway Ticket has been booked successfully 🎟️\nPayment Mode: " + method);
+      }, 4000);
+
+         }
+        next.addEventListener("click", () => {
+            form1.style.display = "none";
+            form2.style.display = "none";
+            form3.style.display = "flex";
+        })
+        form3.style.display = "none";
+
+        var train = document.querySelector(".train");
+
+        setInterval(() => {
+            const smoke = document.createElement("div");
+            smoke.textContent = "💨";
+            smoke.classList.add("smoke");
+            train.appendChild(smoke);
+            setTimeout(() => smoke.remove(), 2000);
+        }, 500);
+
+        var personal = document.getElementById("personal");
+        personal.style.display = "none"
+
+        const items = JSON.parse(localStorage.getItem("cartitem")) || [];
+        console.log(items);
+
+        var container = document.getElementById("container");
+
+        var show = document.createElement("div");
+        show.innerHTML = ""
+
+        items.map((p) => {
+            show.innerHTML += `
+               <div class="total">
+              <div class="pic">
+                <img src=${p.img}>
+                </div>
+                <div class="heading">
+                  <h2>${p.fname}:${p.famount}</h2>
+                  </div>
+                  <div class="btn">
+                    <button onclick=add()>Buy Now</button>
+                    </div>
+              </div>
+             `
+        })
+        container.append(show)
+
+        function add() {
+            personal.style.display = "block"
+            show.style.display = "none"
+        }
+        var tbtn = document.querySelectorAll(".btn");
+        tbtn.forEach((p) => {
+            p.style.width = " 70%"
+        })
+
+        var btn = document.querySelectorAll("button");
+        btn.forEach((p) => {
+            p.style.width = "100%"
+            p.style.padding = "10px";
+            p.style.marginBottom = "15px";
+        })
+
+
+        var tpic = document.querySelectorAll(".pic");
+        tpic.forEach((p) => {
+            p.style.display = "flex"
+            p.style.alignItems = "center"
+            p.style.justifyContent = "center"
+        })
+
+        var pic = document.querySelectorAll("img");
+        pic.forEach((p) => {
+            p.style.width = "96%"
+            p.style.marginTop = " 10px";
+            p.style.height = "270px";
+            p.style.borderRadius = "5px";
+            p.style.transition = "0.5s";
+
+
+            p.addEventListener("mouseover", () => {
+                p.style.transform = "scale(1.1)"
+            })
+            p.addEventListener("mouseout", () => {
+                p.style.transform = "scale(1)"
+            })
+        })
+
+
+
+        var total = document.querySelectorAll(".total");
+        total.forEach((p) => {
+            p.style.width = "30%"
+            p.style.display = "flex"
+            p.style.flexDirection = "column"
+            p.style.alignItems = "center"
+            p.style.justifyContent = "center"
+            p.style.borderLeft = "2px solid white"
+            p.style.borderRight = "2px solid white"
+            p.style.borderBottom = "2px solid white"
+            p.style.boxShadow = "0px 0px 15px #BEBFC5";
+            p.style.width = "auto"
+            p.style.margin = "15px";
+            p.style.height = "auto";
+        })
+    </script>
+
+</body>
+
+</html>

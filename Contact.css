@@ -1,0 +1,140 @@
+   @import url('https://fonts.googleapis.com/css2?family=Marko+One&family=Oleo+Script:wght@400;700&display=swap');
+
+        * {
+            font-family: "Marko One", serif;
+        }
+     
+        h1{
+            text-align: center;
+            background-color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+            background-image: url(https://images.unsplash.com/photo-1535535112387-56ffe8db21ff?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dHJhaW58ZW58MHx8MHx8fDA%3D&fm=jpg&q=60&w=3000);
+            background-position: center;
+            background-size: cover;
+        }
+        .form-container {
+            background-color: white;
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            transition: 0.5s;
+            position: relative;
+            flex-direction: column;
+            width: 50%;
+            margin-left: 23%;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        input {
+            position: relative;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid;
+        }
+    
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            width: 90%;
+            margin: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        label {
+            transition: 0.5s;
+            position: absolute;
+            top: 25%;
+            left: 10px;
+            z-index: 3;
+        }
+
+        input:focus+label,
+        input:not(:placeholder-shown)+label {
+            top: -20px;
+            left: 5px;
+            font-size: 13px;
+            color: #0066ff;
+            background: #fff;
+            padding: 0 6px;
+            z-index: 3;
+        }
+
+        .form-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: 0.5s;
+            width: 0%;
+            z-index: 1;
+            height: 100%;
+            background: linear-gradient(90deg, rgb(16, 159, 203), rgba(44, 85, 172, 0.603), rgb(114, 158, 209));
+        }
+
+        .form-container:hover::before {
+            width: 100%;
+
+        }
+        .form-container:hover{
+            border: 2px dashed rgb(16, 159, 203);
+        }
+        input:focus~label {
+            top: -10px;
+            left: 8px;
+            font-size: 13px;
+            color: white;
+            background: black;
+            border-radius: 3px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            background-color: blue;
+            color: white;
+            border: none;
+            width: 60%;
+            margin-left: 20%;
+            border-radius: 8px;
+        }
+        #check{
+            border: 2px solid;
+            display: flex;
+        }
+        input::placeholder{
+            color: black;
+            font-size: 15px;
+        }
+
+        @media(max-width:991px){
+            form{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .form-container{
+                width: 65%;
+                right: 9%;
+            }
+        }
+        @media(max-width:500px){
+            .form-container{
+                width: 80%;
+                right: 11%;
+                .form-group{
+                    input,textarea{
+                        width: auto;
+                    }
+                }
+            }
+        }

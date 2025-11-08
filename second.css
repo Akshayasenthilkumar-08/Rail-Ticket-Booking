@@ -1,0 +1,82 @@
+    @import url('https://fonts.googleapis.com/css2?family=Marko+One&family=Oleo+Script:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+        font-family: "Marko One", serif;
+}
+   h2{
+    text-align: center;
+    margin: 10px;
+   }
+
+   #main{
+    color: blue;
+    text-align: center;
+    margin: 10px;
+   }
+
+    p {
+      text-align: center;
+      font-weight: bold;
+    }
+
+ .overall{
+  border-radius: 10px;
+    border: 2px solid gray;
+    width: 60%;
+    margin: auto;
+    h2{
+      width: auto;
+    }
+ }
+ .card{
+  box-shadow: 0px 0px 15px black;
+  background-color: white;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  width: 60%;
+  border-radius: 8px;
+  padding: 10px;
+
+  .tname{
+    color: blue;
+    font-size: 20px;
+    margin: 8px;
+  }
+  p{
+    margin: 10px;
+  }
+button{
+  padding: 10px;
+  margin: 10px;
+  background-color: blue;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+#train{
+  background-color: green;
+  padding: 5px;
+  color: white;
+}
+ }
+ @media(max-width:991px){
+  .overall{
+    border: 2px solid gray;
+  }
+  .card{
+    border: 2px solid teal;
+    width: 75%;
+  }
+ }
+ @media(max-width:300px){
+  .overall{
+    width: 75%;
+  }
+ }

@@ -1,0 +1,168 @@
+ @import url('https://fonts.googleapis.com/css2?family=Marko+One&family=Oleo+Script:wght@400;700&display=swap');
+          * {
+            font-family: "Marko One", serif;
+        }
+        .container{
+            /* border: 2px solid ; */
+            border-radius: 8px;
+            box-shadow: 0px 0px 15px black;
+            width: 70%;
+               margin-left: 15%;
+               margin-top: 40px;
+        }
+        #h3{
+           color: blue;
+           font-size: 20px;
+        }
+        input{
+            width: 70%;
+            border: 2px solid;
+            border-radius: 5px;
+        }
+        .form-container{
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            align-items: center;
+        }
+        #form{
+             width: 80%;
+        }
+        .otp{
+            display: flex;
+            flex-direction: column;
+            input{
+                margin-left: 13%;
+            }
+            .first,.sec{
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                button{
+                    height: 60%;
+                    width: 30%;
+                    padding: 10px;
+                    background-color: blue;
+                    color: white;
+                    border: none;
+                    border-radius: 5px;
+                }
+            }
+        }
+        textarea{
+            margin: 10px;
+        }
+        label{
+            color: blue;
+            margin: 10px;
+        }
+        input{
+            padding: 8px;
+            margin: 10px;
+        }
+        textarea{
+            border: 2px solid;
+            border-radius: 5px;
+        }
+        .area{
+            display: flex;
+            align-items: center;
+        }
+        .warn{
+            width: 50%;
+            display: flex;
+            align-items: center;
+            input{
+                width: 8%;
+            }
+            h5{
+                width: 70%;
+            }
+        }
+        .btn{
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+              button{
+            background-color: blue;
+            color: white;
+            border: 2px solid;
+            height: 100%;
+            border-radius: 5px;
+            width: 50%;
+
+        }
+        }
+
+        @media(max-width:727px){
+            .form-container{
+                width: 100%;
+            }
+            .otp{
+                .first,.sec{
+                    flex-direction: column;
+                    align-items: flex-start;
+                    input{
+                        margin-left: 5%;
+                    }
+                    button{
+                        width: 70%;
+                        margin-left: 3%;
+                    }
+                }
+            }
+            .area{
+                flex-direction: column;
+                align-items: flex-start;
+                textarea{
+                    width: 70%;
+                }
+            }
+        }
+
+        @media(max-width:600px){
+            .container{
+                width: 100%;
+                margin: auto;
+                .form-container{
+                    padding: 2px;
+                    margin: auto;
+                    width: 100%;
+                    #form{
+                        input{
+                            width: 90%;
+                            margin: auto;
+                        }
+                        textarea{
+                            width: 90%;
+                            margin: auto;
+                        }
+                        width: 95%;
+                        label{
+                            text-align: center !important;
+                        }
+                        button{
+                            margin: 5px;
+                        }
+                        .warn{
+                            width: 95%;
+                            justify-content: center;
+                           
+                            input{
+                                width: auto;
+                                 margin: 0;
+                            padding: 0;
+                            }
+                            h5{
+                                margin: 15px;
+                                width: auto;
+                            }
+                        }
+                        .btn{
+                            margin: 8px;
+                        }
+                    }
+                }
+            }
+        }

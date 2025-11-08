@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #dbeafe, #93c5fd);
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h1, h3 {
+  text-align: center;
+  color: #1e3a8a;
+}
+
+input {
+  margin: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 10px 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #3b82f6;
+  color: white;
+}
+
+</style>
+<body>
+  <div class="container">
+    <h1>🚉 Railway Admin Dashboard</h1>
+
+    <div class="form-section">
+      <h3>Add Train</h3>
+      <input type="text" id="trainId" placeholder="Train ID">
+      <input type="text" id="trainName" placeholder="Train Name">
+      <input type="text" id="source" placeholder="Source">
+      <input type="text" id="destination" placeholder="Destination">
+      <input type="number" id="fare" placeholder="Fare">
+      <button id="addTrain">Add Train</button>
+    </div>
+
+    <h3>Train List</h3>
+    <table id="trainTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Source</th>
+          <th>Destination</th>
+          <th>Fare</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById("addTrain");
+const tableBody = document.querySelector("#trainTable tbody");
+
+let trains = JSON.parse(localStorage.getItem("trains")) || [];
+
+// 🟢 Display trains on load
+function displayTrains() {
+  tableBody.innerHTML = "";
+  trains.forEach((train, index) => {
+    const row = `
+      <tr>
+        <td>${train.id}</td>
+        <td>${train.name}</td>
+        <td>${train.source}</td>
+        <td>${train.destination}</td>
+        <td>${train.fare}</td>
+        <td>
+          <button onclick="deleteTrain(${index})">Delete</button>
+        </td>
+      </tr>`;
+    tableBody.innerHTML += row;
+  });
+}
+
+displayTrains();
+
+// ➕ Add train
+addBtn.addEventListener("click", () => {
+  const id = document.getElementById("trainId").value;
+  const name = document.getElementById("trainName").value;
+  const source = document.getElementById("source").value;
+  const destination = document.getElementById("destination").value;
+  const fare = document.getElementById("fare").value;
+
+  if (!id || !name || !source || !destination || !fare) {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  trains.push({ id, name, source, destination, fare });
+  localStorage.setItem("trains", JSON.stringify(trains));
+  displayTrains();
+
+  document.querySelectorAll("input").forEach(input => input.value = "");
+});
+
+// ❌ Delete train
+function deleteTrain(index) {
+  trains.splice(index, 1);
+  localStorage.setItem("trains", JSON.stringify(trains));
+  displayTrains();
+}
+
+  </script>
+</body>
+</html>

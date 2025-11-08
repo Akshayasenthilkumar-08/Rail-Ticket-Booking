@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Reservation</title>
+    <link rel="stylesheet" href="./railway.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="home">
+        <div class="home1">
+            <div class="navbar">
+                <div class="logo">
+                    <div class="train"> <i class="fa-solid fa-train"></i></div>
+                    <h2>RAILWAY</h2>
+                    <p id="para"></p>
+                </div>
+                <div class="navitems">
+                    <a href="#">Home</a>
+                    <a href="book.html">Book Tickets</a>
+                    <a href="cancel.html">Cancel Tickets</a>
+                    <a href="food.html">Food on Train</a>
+                    <i class="fa-solid fa-bars" id="menu-btn"></i>
+                    <div class="anime"></div>
+                </div>
+
+                <div class="login">
+                    <button type="button" id="lbtn">Login/Sign in</button>
+                    <button id="support">Support </button>
+                </div>
+
+            </div>
+
+            <div id="sidebar">
+                <ul>
+                    <div id="xmark">X</div>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="book.html">Book Tickets</a></li>
+                    <li><a href="cancel.html">Cancel Tickets</a></li>
+                    <li><a href="food.html">Food on Train</a></li>
+                    <li><a href="status.html">Check Train Status</a></li>
+                    <li><a href="Contact.html">Contact us</a></li>
+                    <li><a href="Delete.html">Account Deletion</a></li>
+
+                </ul>
+            </div>
+            <div class="welcome">
+                <h1 style="text-align: center;">BOOK YOUR TRAIN TICKETS EASILY</h1>
+                <p style="text-align: center;">Fast,secure and conveninent online booking</p>
+            </div>
+            <form id="form">
+                <div class="inputs">
+                    <div class="in1">
+                        <label>From</label><input type="text" class="input" id="from" required>
+                    </div>
+                    <div class="in2">
+                        <label>To</label> <input type="text" class="input" id="to" required>
+                    </div>
+                    <div class="in3">
+                        <label>Time</label><input type="time" class="input" id="time" required>
+                    </div>
+                    <div class="in3">
+                        <label>Date</label><input type="date" class="input" id="date" required>
+                    </div>
+                </div>
+                <button type="button" id="find">Find Trains</button>
+            </form>
+
+        </div>
+
+
+        <div class="card-container">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="left-door" style="background-image: url(https://travelinspirationmag.com/images/travel-inspiration-magazine-exploring-the-worlds-best-steam-train-journeys.jpg);
+                          background-position: center;
+                          background-size: cover;
+                    ">
+                        <span>Nilgiri Express</span>
+                    </div>
+                    <div class="right-content">
+                        <h3>Train Details</h3>
+                        <p> From:Chennai-Nilgiri</p>
+                        <p>Departure:9.45 PM </p>
+                        <p> Seats Available: 45</p>
+                        <button id="btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-inner">
+                    <div class="left-door" style="
+                        background-image: url(https://images.pexels.com/photos/16456875/pexels-photo-16456875.jpeg?cs=srgb&dl=pexels-kishanjose-16456875.jpg&fm=jpg);
+                         background-position: center;
+                          background-size: cover; ">
+                        <span>Vaigai Express</span>
+                    </div>
+                    <div class="right-content">
+                        <h3>Train Details</h3>
+                        <p> From:Chennai-Madurai</p>
+                        <p>Departure:1.45 PM </p>
+                        <p> Seats Available: 25</p>
+                        <button id="btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-inner">
+                    <div class="left-door" style="
+                    background-image: url(https://i.pinimg.com/736x/19/09/65/190965d58f090dcd237c33cdc1deee3a.jpg);
+                     background-position: center;
+                          background-size: cover;  ">
+                        <span>Pandian Express</span>
+                    </div>
+                    <div class="right-content">
+                        <h3>Train Details</h3>
+                        <p> From:Egmore-Mumbai</p>
+                        <p>Departure:11.00 PM </p>
+                        <p> Seats Available: 15</p>
+                        <button id="btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <script src="./railway.js"></script>
+</body>
+
+</html>

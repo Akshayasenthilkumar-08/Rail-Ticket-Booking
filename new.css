@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Marko+One&family=Oleo+Script:wght@400;700&display=swap');
+*{
+      font-family: "Marko One", serif;
+}
+.total{
+    border-left: 2px solid white;
+    border-right: 2px solid white;
+    border-bottom: 2px solid white;
+    box-shadow: 0px 0px 15px #BEBFC5;
+    width: 330px;
+    display: flex;
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    margin: 15px;
+    height: auto;
+    justify-content: center;
+      animation: fadeInUp 0.6s forwards;
+}
+@keyframes fadeInUp {
+    from{
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to{
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+.total .pic{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    img{
+        width: 96%;
+        margin-top: 10px;
+        height: 270px;
+        border-radius: 5px;
+        transition: 0.5s;
+    }
+}
+.total img:hover{
+    transform: scale(1.1);
+}
+.total .heading{
+    display: flex;
+    gap: 10px;
+}
+.total .btn{
+    width: 70%;
+    button{
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+}
+
+.btn button {
+  border: none;
+  background: #3596b5;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn button::before {
+  content: '';
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  background: rgba(255,255,255,0.2);
+  top: -100%;
+   left: -100%;
+  transform: rotate(45deg);
+  transition: all 0.5s ease;
+}
+
+.btn button:hover::before {
+  top: -30%; left: -30%;
+}
+
+.container{
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    margin-left: 50px;
+}
+
+.overall{
+    color: #6CB4EE;
+    display: flex;
+    background-color: white;
+    border-radius: 5px;
+    flex-direction: column;
+    width: 300px;
+    align-items: center;
+    box-shadow: 0px 0px 15px blue;
+    justify-content: space-evenly;
+    height: 460px;
+    h4{
+        margin: 5px;
+        font-size: 20px;
+        transition: 0.5s;
+    }
+}
+h4:hover{
+    cursor: pointer;
+    transform: scale(1.1);
+}
+@media(max-width:590px){
+     .container{
+        width: 98%;
+        justify-content: space-around;
+        margin:  auto;
+        margin-bottom: 30px;
+        h2{
+            font-size: 18px;
+        }
+    }
+}

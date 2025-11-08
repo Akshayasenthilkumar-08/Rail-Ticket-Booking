@@ -1,0 +1,60 @@
+  body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    nav{
+        background-color: blue;
+        height: 100px;
+        width: 650px;
+        margin: 27px;
+        display: flex;
+        align-items: center;
+        position: relative;
+        justify-content: space-evenly;
+    }
+    nav a{
+        color: white;
+        font-size: 20px;
+        text-decoration: none;
+        z-index: 1;
+    }
+    nav a:nth-child(1){
+        width:100px;
+        border: 1px solid red;
+        text-align: center;
+    }
+    nav a:nth-child(2){
+        width:100px;
+        border: 1px solid red;
+        text-align: center;
+    }
+    nav a:nth-child(3){
+        width:100px;
+        border: 1px solid red;
+        text-align: center;
+    }
+    nav a:nth-child(4){
+        width:100px;
+        border: 1px solid red;
+        text-align: center;
+    }
+    nav a:nth-child(5){
+        width:110px;
+        border: 1px solid red;
+        text-align: center;
+    }
+        nav a:nth-child(1):hover .anime{
+            color: red;
+        }
+  .anime{
+    position: absolute;
+    height: 30px;
+    top: 35%;
+    z-index: 0;
+    left: 20px;
+    width: 100px;
+    background-color: chartreuse;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
